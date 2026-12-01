@@ -1,0 +1,66 @@
+IMMUNE – Ergänzungen und Quellen · Ausgabe 5
+
+Die Erklärungen sind als Kommentar und Untertitel in die passenden Panels integriert.
+
+p05-context
+Das Virus dockt mit einem Oberflächenprotein an einen passenden Rezeptor der Körperzelle an. Diese Bindung ermöglicht ihm den Eintritt in die Zelle.
+
+p09-01
+Eine der ersten Abwehrzellen ist Makro, der Makrophage. Makrophagen sind Fresszellen und gehören zur unspezifischen, angeborenen Immunabwehr.
+
+p10-01
+Auch Granulozyten gehören zur unspezifischen Abwehr. Wie Makrophagen zählen sie zu den Leukozyten, den weissen Blutkörperchen. Ihre kleinen Körnchen, die Granula, enthalten Stoffe zur Erregerabwehr. Vor allem neutrophile Granulozyten sind schnelle Fresszellen. Sie wandern aus dem Blut zum Entzündungsort, nehmen Erreger auf und bauen sie ab.
+
+p11-01
+Zur unspezifischen Immunabwehr gehören unter anderem Makrophagen und Granulozyten. Sie reagiert schnell, erkennt typische Strukturen von Erregern und wird schon beim ersten Kontakt aktiv.
+
+p14-01
+Typische Entzündungszeichen sind Rötung, Überwärmung, Schwellung, Schmerzen und Funktionsstörung. Das bedeutet, dass der betroffene Körperteil seine Aufgabe nur eingeschränkt erfüllen kann.
+
+p18-context
+Scout ist eine dendritische Zelle. Sie nimmt Erregermaterial auf und bringt Antigenbruchstücke zum Lymphknoten. Dort kann sie die passende spezifische Abwehr in Gang setzen.
+
+p22-context
+Scout präsentiert ein Antigenbruchstück auf ihrer Oberfläche. Nur eine T-Helferzelle mit passendem Rezeptor erkennt es. Zusätzliche Aktivierungssignale sorgen dafür, dass sie die Abwehr unterstützt.
+
+p23-context
+Die spezifische Abwehr hat zwei Anteile. Die humorale Abwehr wirkt über Antikörper in den Körperflüssigkeiten. B-Lymphozyten entwickeln sich dafür zu antikörperbildenden Plasmazellen. Zur zellulären Abwehr gehören T-Lymphozyten, darunter T-Helferzellen und T-Killerzellen.
+
+p24-context-b
+B-Lymphozyten können sich zu Plasmazellen entwickeln. Diese produzieren passende Antikörper gegen freie Viren.
+
+p24-context-t
+T-Helferzellen koordinieren die Abwehr und unterstützen andere Immunzellen. T-Killerzellen erkennen infizierte Körperzellen und lösen deren gezielten Zelltod aus.
+
+p29-context
+Antikörper wirken vor allem ausserhalb der Zellen. In intakte Körperzellen gelangen sie normalerweise nicht. Deshalb braucht es T-Killerzellen, die bereits infizierte Zellen gezielt ausschalten.
+
+b07-01
+Die Behandlung hängt davon ab, welcher Erreger die Infektion verursacht. Gegen bakterielle Infektionen können Antibiotika helfen, wenn sie medizinisch angezeigt sind. Gegen manche Virusinfektionen gibt es Virostatika. Diese hemmen die Vermehrung der Viren. Pilzinfektionen werden mit Antimykotika behandelt. Bei Protozoen braucht es Medikamente, die zum jeweiligen Erreger passen. Gegen einen Wurmbefall werden Anthelminthika eingesetzt. Welches Mittel geeignet ist, hängt von der Wurmart ab.
+
+FACHLICHE QUELLEN
+Virusbindung und Zelleintritt:
+https://www.ncbi.nlm.nih.gov/sites/books/NBK8181/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC7122110/
+Makrophagen, Granulozyten und angeborene Abwehr:
+https://www.ncbi.nlm.nih.gov/sites/books/NBK10779/
+https://www.ncbi.nlm.nih.gov/books/NBK26846/
+Fünf Entzündungszeichen:
+https://www.ncbi.nlm.nih.gov/books/NBK556083/
+Dendritische Zellen, Antigenpräsentation, spezifische Abwehr und ihre Anteile:
+https://www.ncbi.nlm.nih.gov/books/NBK27090/
+https://www.ncbi.nlm.nih.gov/books/NBK26926/
+https://www.ncbi.nlm.nih.gov/books/NBK610837/?report=reader
+Antikörper ausserhalb der Zellen und zelluläre Abwehr:
+https://www.ncbi.nlm.nih.gov/books/NBK27124/
+Medikamente gegen Erreger:
+https://www.dzif.de/de/glossar/virostatika
+https://www.infektionsschutz.de/infektionen/behandlungsmoeglichkeiten/antibiotika/
+https://www.krebsinformationsdienst.de/nebenwirkungen-bei-krebs/entzuendung-und-infektion/behandlung
+
+SPRECHREGIE
+Titel: selbstbewusst und mit mittlerer Intensität, ohne Schreianweisung.
+Makro: klares vorhandenes Nein bei gleicher Stimmhöhe auf rund 1,7 Sekunden gedehnt; eine ironisch gedehnte Wirkung ist beabsichtigt.
+Memory: Nachdruck auf «ihr». Bacterius: Nachdruck auf «WIR».
+«IMMUNE» wird englisch /ɪˈmjuːn/ gesprochen. Die übrigen Aufnahmen sind standarddeutsch. B und T werden als Be und Tee gesprochen; Scout als Skaut.
+Die gewählten Figurenstimmen sind in Stimmen.txt dokumentiert.

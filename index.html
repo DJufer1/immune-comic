@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>IMMUNE · Alarm im Körper</title>
+  <meta name="description" content="Animierter deutschsprachiger Comic über die Immunabwehr für FaGe-Lernende. Mit Figurenstimmen, Untertiteln und Erklärungen.">
+  <link rel="stylesheet" href="player.css">
+  <script src="data.js" defer></script>
+  <script src="player.js" defer></script>
+</head>
+<body>
+  <main id="player" aria-label="Animierter Comic IMMUNE">
+    <header class="topbar">
+      <button id="home" class="wordmark" title="Zum Titelbild" aria-label="Zum Titelbild">IMMUNE<span>ALARM IM KÖRPER</span></button>
+      <div class="chapter-label"><span id="chapterNumber">TITELBILD</span><span id="chapterTitle">Alarm im Körper</span></div>
+      <button id="chaptersButton" class="text-button" aria-haspopup="dialog">Alle Seiten <span class="grid-icon" aria-hidden="true">▦</span></button>
+    </header>
+
+    <section id="stage" aria-label="Comicbild">
+      <svg id="canvas" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Titelbild des Comics">
+        <g id="previousFrame" aria-hidden="true"></g>
+        <g id="liveFrame">
+          <rect width="100%" height="100%" fill="#000"/>
+          <defs><clipPath id="paperMask" clipPathUnits="userSpaceOnUse"><path id="paperPath" clip-rule="evenodd"/></clipPath></defs>
+          <g id="camera"><g clip-path="url(#paperMask)"><image id="art" x="0" y="0" preserveAspectRatio="none"/></g></g>
+        </g>
+      </svg>
+      <div id="sceneLabel" class="scene-label"><span id="sceneCount"></span><span id="sceneName"></span></div>
+      <button id="overviewReturn" class="overview-return" hidden>Zurück zum Panel</button>
+      <div id="startScreen" class="start-screen">
+        <div class="start-copy">
+          <p class="eyebrow">EIN COMIC IN BEWEGUNG</p>
+          <h1>Dein Körper.<br>Ihre Mission.</h1>
+          <p class="intro">Eine Reise durch die Immunabwehr.<br>Panel für Panel.</p>
+          <button id="startButton" class="primary-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16l12-8z"/></svg>Comic starten</button>
+          <p id="editionNote" class="edition-note"></p>
+          <div class="start-meta"><span>10 Kapitel</span><span>Bonusgeschichte</span><span>Mit Figurenstimmen</span></div>
+        </div>
+      </div>
+      <div id="endScreen" class="end-screen" hidden><p class="eyebrow">MISSION ABGESCHLOSSEN</p><h2>Bis zum nächsten Einsatz.</h2><button id="restartButton" class="primary-button">Noch einmal ansehen</button></div>
+    </section>
+
+    <footer class="console">
+      <div id="captionArea" class="caption-area" aria-live="off"><div class="speaker"><span id="speakerMark"></span><span id="speakerName"></span></div><p id="captionText"></p></div>
+      <div class="progress-row"><span id="elapsedTime">0:00</span><input id="progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="Position im Comic"><span id="totalTime">0:00</span></div>
+      <div class="controls">
+        <div class="transport">
+          <button id="prevButton" class="icon-button" title="Vorheriges Panel (Pfeiltaste links)" aria-label="Vorheriges Panel"><svg viewBox="0 0 24 24"><path d="M5 5h2v14H5zM19 5v14L8 12z"/></svg></button>
+          <button id="playButton" class="icon-button play-button" title="Abspielen (Leertaste)" aria-label="Abspielen"><svg id="playIcon" viewBox="0 0 24 24"><path d="M8 4v16l12-8z"/></svg></button>
+          <button id="nextButton" class="icon-button" title="Nächstes Panel (Pfeiltaste rechts)" aria-label="Nächstes Panel"><svg viewBox="0 0 24 24"><path d="M17 5h2v14h-2zM5 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="view-controls"><button id="overviewButton" class="text-button" aria-pressed="false" title="Ganze Seite (O)">Seitenansicht</button><span id="playbackMode" class="playback-mode"></span></div>
+        <div class="settings">
+          <button id="captionsButton" class="small-button" aria-pressed="true" title="Untertitel (C)">UT</button>
+          <button id="motionButton" class="small-button motion-button" aria-pressed="false" title="Ruhige Ansicht ohne Kamerabewegung">Ruhig</button>
+          <label class="volume-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zm12-2v10a6 6 0 000-10z"/></svg><input id="volume" type="range" min="0" max="1" step="0.05" value="0.85" aria-label="Lautstärke"></label>
+          <button id="fullscreenButton" class="icon-button" title="Vollbild (F)" aria-label="Vollbild"><svg viewBox="0 0 24 24"><path d="M3 3h7v2H5v5H3zm11 0h7v7h-2V5h-5zM3 14h2v5h5v2H3zm16 0h2v7h-7v-2h5z"/></svg></button>
+        </div>
+      </div>
+    </footer>
+    <div id="toast" role="status" hidden></div>
+  </main>
+
+  <dialog id="chaptersDialog" aria-labelledby="chaptersHeading"><div class="dialog-header"><div><p class="eyebrow">DEINE REISE DURCH DEN KÖRPER</p><h2 id="chaptersHeading">Alle Seiten</h2></div><button id="closeChapters" class="icon-button" aria-label="Seitenübersicht schliessen">×</button></div><div id="chapterGrid" class="chapter-grid"></div><p class="dialog-help">Leertaste: Start/Pause · Pfeiltasten: Panel wechseln · F: Vollbild · O: Seitenansicht</p></dialog>
+</body>
+</html>
