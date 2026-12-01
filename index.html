@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#000000">
   <title>IMMUNE · Alarm im Körper</title>
   <meta name="description" content="Animierter deutschsprachiger Comic über die Immunabwehr für FaGe-Lernende. Mit Figurenstimmen, Untertiteln und Erklärungen.">
-  <link rel="stylesheet" href="player.css">
+  <link rel="stylesheet" href="player.css?v=tempo-1">
   <script src="data.js" defer></script>
-  <script src="player.js" defer></script>
+  <script src="player.js?v=tempo-1" defer></script>
 </head>
 <body>
   <main id="player" aria-label="Animierter Comic IMMUNE">
@@ -53,6 +53,7 @@
         </div>
         <div class="view-controls"><button id="overviewButton" class="text-button" aria-pressed="false" title="Ganze Seite (O)">Seitenansicht</button><span id="playbackMode" class="playback-mode"></span></div>
         <div class="settings">
+          <label class="speed-control"><span>Tempo</span><select id="speed" aria-label="Tempo" title="Wiedergabetempo"><option value="1">1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="1.75">1,75×</option><option value="2">2×</option></select></label>
           <button id="captionsButton" class="small-button" aria-pressed="true" title="Untertitel (C)">UT</button>
           <button id="motionButton" class="small-button motion-button" aria-pressed="false" title="Ruhige Ansicht ohne Kamerabewegung">Ruhig</button>
           <label class="volume-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zm12-2v10a6 6 0 000-10z"/></svg><input id="volume" type="range" min="0" max="1" step="0.05" value="0.85" aria-label="Lautstärke"></label>

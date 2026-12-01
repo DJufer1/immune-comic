@@ -9,6 +9,7 @@ Ausgabe 5 enthält 12 Comicseiten, 48 Ansichten und 110 vertonte Sprechabschnitt
 ## Bedienung
 
 - **Comic starten** aktiviert die Wiedergabe mit Ton.
+- **Tempo** wählt 1×, 1,25×, 1,5×, 1,75× oder 2×. Ton, Untertitel und Animation bleiben synchron; die Stimmhöhe bleibt erhalten. Die letzte Auswahl wird im Browser gespeichert.
 - **Leertaste** pausiert oder setzt fort.
 - **Pfeiltasten** wechseln zum vorherigen oder nächsten Panel.
 - **Alle Seiten** öffnet die Kapitelübersicht.

@@ -4,10 +4,23 @@
   const D = window.IMMUNE_DATA;
   if (!D) { document.body.textContent = 'Die Datei data.js fehlt. Bitte das vollständige Comic-Paket entpacken.'; return; }
   const $ = id => document.getElementById(id);
-  const el = Object.fromEntries(['player','stage','canvas','camera','art','paperPath','liveFrame','previousFrame','chapterNumber','chapterTitle','sceneCount','sceneName','startScreen','startButton','editionNote','endScreen','overviewReturn','captionArea','speakerName','captionText','progress','elapsedTime','totalTime','prevButton','playButton','playIcon','nextButton','overviewButton','playbackMode','captionsButton','motionButton','volume','fullscreenButton','chaptersDialog','chapterGrid','toast'].map(id=>[id,$(id)]));
+  const el = Object.fromEntries(['player','stage','canvas','camera','art','paperPath','liveFrame','previousFrame','chapterNumber','chapterTitle','sceneCount','sceneName','startScreen','startButton','editionNote','endScreen','overviewReturn','captionArea','speakerName','captionText','progress','elapsedTime','totalTime','prevButton','playButton','playIcon','nextButton','overviewButton','playbackMode','captionsButton','motionButton','volume','speed','fullscreenButton','chaptersDialog','chapterGrid','toast'].map(id=>[id,$(id)]));
   const reducedQuery = matchMedia('(prefers-reduced-motion: reduce)');
-  const S = {index:0,elapsed:0,playing:false,started:false,overview:false,reduced:reducedQuery.matches,captions:true,volume:.85,phase:0,from:null,rect:null,lastTime:0,lineKey:'',activeAudio:'',audioWaiting:false,audioEnded:false,token:0,finished:false};
+  const S = {index:0,elapsed:0,playing:false,started:false,overview:false,reduced:reducedQuery.matches,captions:true,volume:.85,speed:1,phase:0,from:null,rect:null,lastTime:0,lineKey:'',activeAudio:'',audioWaiting:false,audioEnded:false,token:0,finished:false};
   const audio = new Audio(); audio.id='voiceTrack';audio.hidden=true;audio.setAttribute('aria-hidden','true');el.player.append(audio);audio.preload='auto'; audio.volume=S.volume;
+  const playbackSpeeds=[1,1.25,1.5,1.75,2];
+  function applyAudioSpeed(){
+    audio.defaultPlaybackRate=S.speed;audio.playbackRate=S.speed;
+    audio.preservesPitch=true;
+    if('webkitPreservesPitch' in audio)audio.webkitPreservesPitch=true;
+  }
+  function setSpeed(value){
+    const speed=Number(value);S.speed=playbackSpeeds.includes(speed)?speed:1;
+    el.speed.value=String(S.speed);applyAudioSpeed();S.lastTime=performance.now();
+    try{localStorage.setItem('immune-playback-speed',String(S.speed));}catch(_){}
+  }
+  let savedSpeed=1;try{savedSpeed=Number(localStorage.getItem('immune-playback-speed'))||1;}catch(_){}
+  setSpeed(savedSpeed);
   const scenes = D.scenes;
   let total=0, captionKey='', toastTimer, previousPage=-1;
   const decodedPages=new Map();
@@ -54,7 +67,7 @@
     if(!fade)return;
     const dt=Math.max(0,(now-fade.lastTime)/1000);fade.lastTime=now;
     if(!fade.running)return;
-    fade.elapsed=Math.min(fade.duration,fade.elapsed+dt);
+    fade.elapsed=Math.min(fade.duration,fade.elapsed+dt*S.speed);
     const opacity=ease(fade.elapsed/fade.duration);
     // Old frame stays opaque underneath the new opaque-backed frame. No black dip.
     el.liveFrame.setAttribute('opacity',String(opacity));
@@ -193,7 +206,7 @@
     if(!D.audioReady||!S.playing||S.overview||!cue)return;
     if(S.activeAudio===cue.id)return;
     audio.pause();S.activeAudio=cue.id;S.audioEnded=false;S.audioWaiting=true;
-    const token=++S.token;audio.src=cue.audio;audio.volume=S.volume;
+    const token=++S.token;audio.src=cue.audio;audio.volume=S.volume;applyAudioSpeed();
     audio.onloadedmetadata=()=>{if(token!==S.token)return;audio.currentTime=clamp(S.elapsed-cue.start,0,Math.max(0,audio.duration-.01));};
     audio.onplaying=()=>{if(token===S.token)S.audioWaiting=false;};
     audio.onended=()=>{if(token!==S.token)return;S.audioEnded=true;S.audioWaiting=false;S.elapsed=Math.max(S.elapsed,cue.end);};
@@ -208,8 +221,8 @@
       syncAudio(cue);
       if(D.audioReady&&cue&&S.activeAudio===cue.id&&!S.audioEnded){
         if(!S.audioWaiting&&!audio.paused)S.elapsed=cue.start+audio.currentTime;
-      }else S.elapsed+=dt;
-      S.phase+=dt;
+      }else S.elapsed+=dt*S.speed;
+      S.phase+=dt*S.speed;
       if(S.elapsed>=sc.duration){
         if(S.index<scenes.length-1)navigate(S.index+1,true);
         else{S.elapsed=sc.duration;S.finished=true;pause();el.endScreen.hidden=false;}
@@ -248,12 +261,13 @@
   el.captionsButton.addEventListener('click',toggleCaptions);
   el.motionButton.addEventListener('click',()=>{S.reduced=!S.reduced;el.motionButton.setAttribute('aria-pressed',String(S.reduced));});
   el.volume.addEventListener('input',()=>{S.volume=Number(el.volume.value);audio.volume=S.volume;});
+  el.speed.addEventListener('change',()=>setSpeed(el.speed.value));
   el.fullscreenButton.addEventListener('click',fullScreen);
   el.progress.addEventListener('input',()=>seek(Number(el.progress.value)));
   $('home').addEventListener('click',()=>{pause();navigate(0,false);});
   $('restartButton').addEventListener('click',()=>navigate(0,true));
   document.addEventListener('keydown',e=>{
-    if(el.chaptersDialog.open||e.target.matches('input'))return;
+    if(el.chaptersDialog.open||e.target.matches('input,select,textarea'))return;
     const key=e.key.toLowerCase();
     if([' ','arrowright','arrowleft','f','o','c'].includes(key))e.preventDefault();
     if(key===' ')S.playing?pause():play();
